@@ -3,6 +3,7 @@ import FeatureBar from "@/components/FeatureBar";
 import CoconutOilBanner from "@/components/CoconutOilBanner";
 import ProductGallery from "@/components/ProductGallery";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import RazorpayCheckout from "@/components/RazorpayCheckout";
 
 export const metadata = {
   title: "Naipunya – Pure by Nature | Natural Oils & Ayurvedic Essentials",
@@ -18,6 +19,9 @@ export default function HomePage() {
       <CoconutOilBanner />
       <ProductGallery />
       <WhyChooseUs />
+      <div className="py-12 flex justify-center bg-gray-50">
+        <RazorpayCheckout amount={100} buttonText="Test Razorpay Integration (₹1)" />
+      </div>
     </>
   );
 }
