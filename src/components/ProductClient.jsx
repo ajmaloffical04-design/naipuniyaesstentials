@@ -9,6 +9,7 @@ export default function ProductClient({ product, children }) {
     product.sizeOptions ? product.sizeOptions[0] : null
   );
   const [showModal, setShowModal] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -33,12 +34,14 @@ export default function ProductClient({ product, children }) {
 
   const normalizedState = formData.state.trim().toLowerCase();
   const isOutsideKerala = Boolean(normalizedState) && normalizedState !== "kerala";
-  const effectivePrice = isOutsideKerala ? 385 : (selectedSizeObj?.price ?? product.price);
+  const unitPrice = isOutsideKerala ? 385 : (selectedSizeObj?.price ?? product.price);
+  const totalPrice = unitPrice * quantity;
 
   const handleWhatsAppOrder = (e) => {
     e.preventDefault();
     const phoneLine = formData.phone.trim() ? `Phone: ${formData.phone.trim()}\n` : "";
-    const message = `Hello Naipunya,\n\nI want to order:\nCustomer Name: ${formData.name.trim()}\n${phoneLine}Product: ${product.name}\nVariant: ${selectedSizeObj?.size}\nPrice: ₹${effectivePrice}\nDistrict: ${formData.district.trim()}\nState: ${formData.state.trim()}`;
+    const priceDetail = quantity > 1 ? `₹${totalPrice} (₹${unitPrice} x ${quantity})` : `₹${totalPrice}`;
+    const message = `Hello Naipunya,\n\nI want to order:\nCustomer Name: ${formData.name.trim()}\n${phoneLine}Product: ${product.name}\nVariant: ${selectedSizeObj?.size}\nQuantity: ${quantity}\nPrice: ${priceDetail}\nDistrict: ${formData.district.trim()}\nState: ${formData.state.trim()}`;
     const url = `https://wa.me/919074342300?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setShowModal(false);
@@ -388,13 +391,30 @@ export default function ProductClient({ product, children }) {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-[#102a45] mb-1">Variant Selected</label>
-                  <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium flex items-center justify-between">
-                    <span>{selectedSizeObj?.size} - ₹{effectivePrice}</span>
-                    {isOutsideKerala && (
-                      <span className="text-[11px] font-semibold text-amber-700">Outside Kerala</span>
-                    )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#102a45] mb-1">Variant Selected</label>
+                    <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium flex items-center justify-between">
+                      <span>{selectedSizeObj?.size} - ₹{totalPrice}</span>
+                      {isOutsideKerala && (
+                        <span className="text-[11px] font-semibold text-amber-700">Outside Kerala</span>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#102a45] mb-1">Quantity *</label>
+                    <select
+                      name="quantity"
+                      value={quantity}
+                      onChange={(e) => setQuantity(Number(e.target.value))}
+                      className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-[#16a34a] transition-shadow"
+                    >
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                        <option key={num} value={num}>
+                          {num}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
