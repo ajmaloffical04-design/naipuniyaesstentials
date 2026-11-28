@@ -45,8 +45,15 @@ export default function ProductCard({ product }) {
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="text-[#102a45] font-extrabold text-[17px]">
-              {product.priceRange}
+            <div className="flex items-baseline gap-2">
+              <span className="text-[#102a45] font-extrabold text-[17px]">
+                {product.priceRange}
+              </span>
+              {product.originalPrice && (
+                <span className="text-gray-400 text-[13px] font-medium line-through">
+                  ₹{product.originalPrice}
+                </span>
+              )}
             </div>
 
             <Link
