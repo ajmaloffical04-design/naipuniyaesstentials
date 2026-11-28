@@ -1,12 +1,1 @@
-{
-  "/_global-error/page": "/_global-error",
-  "/_not-found/page": "/_not-found",
-  "/about/page": "/about",
-  "/contact/page": "/contact",
-  "/favicon.ico/route": "/favicon.ico",
-  "/page": "/",
-  "/products/[slug]/page": "/products/[slug]",
-  "/products/coconut-oil/page": "/products/coconut-oil",
-  "/products/deepam-oil/page": "/products/deepam-oil",
-  "/products/page": "/products"
-}
+{"/favicon.ico/route":"/favicon.ico","/_not-found/page":"/_not-found","/contact/page":"/contact","/products/coconut-oil/page":"/products/coconut-oil","/page":"/","/products/[slug]/page":"/products/[slug]","/about/page":"/about","/products/page":"/products","/products/deepam-oil/page":"/products/deepam-oil"}

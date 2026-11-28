@@ -28,7 +28,7 @@ export default function CoconutOilPage() {
                 src={product.image}
                 alt={product.name}
                 fill
-                className="object-contain p-8 hover:scale-105 transition-transform duration-700 relative z-10 drop-shadow-xl"
+                className="object-cover hover:scale-105 transition-transform duration-700 relative z-10"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />

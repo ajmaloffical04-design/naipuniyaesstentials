@@ -2,11 +2,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const { cartCount, isLoaded } = useCart();
 
   return (
     <nav className="fixed w-full top-0 z-50 bg-white/30 backdrop-blur-md shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)]">
@@ -55,7 +57,6 @@ export default function Navbar() {
               <div className="absolute top-full left-1/2 -translate-x-1/2 mt-0 w-44 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-[#102a45]/5">
                 <div className="py-2">
                   <Link href="/products/coconut-oil" className="block px-5 py-2.5 text-[13px] text-[#102a45] hover:bg-[#f0f5fa] hover:text-[#f5a623] font-bold transition-colors">Coconut Oil</Link>
-                  <Link href="/products/deepam-oil" className="block px-5 py-2.5 text-[13px] text-[#102a45] hover:bg-[#f0f5fa] hover:text-[#f5a623] font-bold transition-colors">Deepam Oil</Link>
                 </div>
               </div>
             </div>
@@ -87,13 +88,15 @@ export default function Navbar() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
             </Link>
-            <Link href="#" className="hover:text-[#f5a623] transition-colors relative" aria-label="Cart">
+            <Link href="/cart" className="hover:text-[#f5a623] transition-colors relative" aria-label="Cart">
               <svg className="w-[20px] h-[20px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              <span className="absolute -top-1.5 -right-2 bg-[#102a45] text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-[1.5px] border-white">
-                2
-              </span>
+              {isLoaded && cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 bg-[#102a45] text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-[1.5px] border-white">
+                  {cartCount}
+                </span>
+              )}
             </Link>
           </div>
 
@@ -152,7 +155,6 @@ export default function Navbar() {
             </button>
             <div className={`overflow-hidden transition-all duration-300 ${categoriesOpen ? 'max-h-40 opacity-100 mb-2' : 'max-h-0 opacity-0'}`}>
               <Link href="/products/coconut-oil" className="block pl-4 py-2 text-[13px] text-[#102a45]/80 font-bold hover:text-[#f5a623]" onClick={() => setMenuOpen(false)}>Coconut Oil</Link>
-              <Link href="/products/deepam-oil" className="block pl-4 py-2 text-[13px] text-[#102a45]/80 font-bold hover:text-[#f5a623]" onClick={() => setMenuOpen(false)}>Deepam Oil</Link>
             </div>
           </div>
 

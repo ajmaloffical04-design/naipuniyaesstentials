@@ -1,0 +1,83 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/app/_not-found/page-e374284430744874.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/css/3322a2f6715cb9c1.css",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/839-7d100a740dc9695f.js",
+      "static/chunks/app/layout-654203355697f921.js"
+    ],
+    "/contact/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/app/contact/page-9acf86eeb0562b4b.js"
+    ],
+    "/products/coconut-oil/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/611-cea60886734ea209.js",
+      "static/chunks/app/products/coconut-oil/page-6ce788241da94a65.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/839-7d100a740dc9695f.js",
+      "static/chunks/app/page-44a7a75a945a6845.js"
+    ],
+    "/products/[slug]/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/839-7d100a740dc9695f.js",
+      "static/chunks/611-cea60886734ea209.js",
+      "static/chunks/app/products/[slug]/page-44f98da11d0c736b.js"
+    ],
+    "/about/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/839-7d100a740dc9695f.js",
+      "static/chunks/app/about/page-784cf12c618901c4.js"
+    ],
+    "/products/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/839-7d100a740dc9695f.js",
+      "static/chunks/app/products/page-dfae1945c730bd69.js"
+    ],
+    "/products/deepam-oil/page": [
+      "static/chunks/webpack-6f92a8222ab5c11e.js",
+      "static/chunks/4bd1b696-fcb666503fb866a9.js",
+      "static/chunks/517-caaa9af8eb22467d.js",
+      "static/chunks/main-app-24836d74cb0be77e.js",
+      "static/chunks/970-8f64533a4b7ce425.js",
+      "static/chunks/611-cea60886734ea209.js",
+      "static/chunks/app/products/deepam-oil/page-a246598e4177871d.js"
+    ]
+  }
+}
