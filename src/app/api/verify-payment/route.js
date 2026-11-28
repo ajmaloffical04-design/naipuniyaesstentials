@@ -13,6 +13,13 @@ export async function POST(req) {
       );
     }
 
+    if (!process.env.RAZORPAY_KEY_SECRET) {
+      return NextResponse.json(
+        { error: "Razorpay secret is not configured." },
+        { status: 500 }
+      );
+    }
+
     const text = razorpay_order_id + "|" + razorpay_payment_id;
 
     const expectedSignature = crypto
