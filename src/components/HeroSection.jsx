@@ -8,7 +8,7 @@ export default function HeroSection() {
       {/* Mobile Image (inline to maintain aspect ratio without cropping) */}
       <div className="w-full block lg:hidden relative pt-[70px]">
         <Image
-          src="/herobannermobileee.png"
+          src="/herobannermobile-new.jpg"
           alt="Naipunya Natural Oils"
           width={1080}
           height={1350}
@@ -20,11 +20,11 @@ export default function HeroSection() {
       {/* Desktop Background image */}
       <div className="absolute inset-0 z-0 hidden lg:block">
         <Image
-          src="/hero.png"
+          src="/hero-new.jpg"
           alt="Naipunya Natural Oils"
           fill
           priority
-          className="object-cover object-[right_top]"
+          className="object-cover object-right"
           sizes="100vw"
         />
       </div>
