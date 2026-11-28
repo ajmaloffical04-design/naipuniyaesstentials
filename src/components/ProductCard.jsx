@@ -50,8 +50,8 @@ export default function ProductCard({ product }) {
                 {product.priceRange}
               </span>
               {product.originalPrice && (
-                <span className="text-gray-400 text-[13px] font-medium line-through">
-                  ₹{product.originalPrice}
+                <span className="text-gray-400 text-[13px] font-medium">
+                  MRP <span className="line-through">₹{product.originalPrice}</span>
                 </span>
               )}
             </div>
