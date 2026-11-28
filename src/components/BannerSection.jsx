@@ -7,10 +7,10 @@ export default function BannerSection() {
       {/* Image Container */}
       <div className="relative w-full lg:w-1/2 aspect-[4/3] lg:aspect-auto lg:min-h-full bg-gradient-to-br from-[#e8f1f8] to-[#d3e5f4]">
         <Image
-          src="/hero.png"
+          src="/hero-new.jpg"
           alt="Goodness in Every Drop"
           fill
-          className="object-cover object-left-bottom"
+          className="object-cover object-right"
           sizes="(max-width: 768px) 100vw, 66vw"
         />
       </div>

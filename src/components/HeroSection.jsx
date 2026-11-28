@@ -24,7 +24,7 @@ export default function HeroSection() {
           alt="Naipunya Natural Oils"
           fill
           priority
-          className="object-cover object-right"
+          className="object-cover object-[right_35%]"
           sizes="100vw"
         />
       </div>
