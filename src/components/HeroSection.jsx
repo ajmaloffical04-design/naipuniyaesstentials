@@ -6,15 +6,22 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-hidden min-h-0 lg:min-h-[calc(100vh-76px)] flex flex-col lg:flex-row items-start lg:items-center bg-[#fdfaf6]">
       {/* Mobile Image (inline to maintain aspect ratio without cropping) */}
-      <div className="w-full block lg:hidden relative pt-[70px]">
-        <Image
-          src="/herobannermobile-new.jpg"
-          alt="Naipunya Natural Oils"
-          width={1080}
-          height={1350}
-          className="w-full h-auto"
-          priority
-        />
+      <div className="w-full block lg:hidden pt-[70px]">
+        <div className="relative w-full">
+          <Image
+            src="/herobannermobile-new.jpg"
+            alt="Naipunya Natural Oils"
+            width={1080}
+            height={1350}
+            className="w-full h-auto block"
+            priority
+          />
+          <Link
+            href="/products"
+            aria-label="Shop Now"
+            className="absolute left-[5%] top-[51.5%] w-[30%] h-[8.5%] rounded-full z-10 cursor-pointer"
+          />
+        </div>
       </div>
 
       {/* Desktop Background image */}
