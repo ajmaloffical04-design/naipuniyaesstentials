@@ -28,12 +28,12 @@ export default function ProductsPage() {
               className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
             >
               {/* Image */}
-              <div className="relative h-60 bg-gradient-to-br from-[#fdf6e3] to-[#fef3d0] overflow-hidden">
+              <div className="relative aspect-square bg-gradient-to-br from-[#fdf6e3] to-[#fef3d0] overflow-hidden">
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
-                  className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <span className="absolute top-3 left-3 bg-[#133261] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
@@ -58,8 +58,13 @@ export default function ProductsPage() {
                 </div>
 
                 {/* Price */}
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-baseline gap-2 pt-1">
                   <span className="text-[#f5a623] font-extrabold text-lg">{product.priceRange}</span>
+                  {product.originalPrice && (
+                    <span className="text-gray-400 text-xs font-medium">
+                      MRP <span className="line-through">₹{product.originalPrice}</span>
+                    </span>
+                  )}
                 </div>
 
                 {/* Actions */}
