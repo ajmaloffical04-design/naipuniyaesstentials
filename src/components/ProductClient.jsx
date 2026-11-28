@@ -31,10 +31,14 @@ export default function ProductClient({ product, children }) {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const normalizedState = formData.state.trim().toLowerCase();
+  const isOutsideKerala = Boolean(normalizedState) && normalizedState !== "kerala";
+  const effectivePrice = isOutsideKerala ? 385 : (selectedSizeObj?.price ?? product.price);
+
   const handleWhatsAppOrder = (e) => {
     e.preventDefault();
     const phoneLine = formData.phone.trim() ? `Phone: ${formData.phone.trim()}\n` : "";
-    const message = `Hello Naipunya,\n\nI want to order:\nCustomer Name: ${formData.name.trim()}\n${phoneLine}Product: ${product.name}\nVariant: ${selectedSizeObj?.size}\nPrice: ₹${selectedSizeObj?.price}\nDistrict: ${formData.district.trim()}\nState: ${formData.state.trim()}`;
+    const message = `Hello Naipunya,\n\nI want to order:\nCustomer Name: ${formData.name.trim()}\n${phoneLine}Product: ${product.name}\nVariant: ${selectedSizeObj?.size}\nPrice: ₹${effectivePrice}\nDistrict: ${formData.district.trim()}\nState: ${formData.state.trim()}`;
     const url = `https://wa.me/919074342300?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setShowModal(false);
@@ -386,8 +390,11 @@ export default function ProductClient({ product, children }) {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#102a45] mb-1">Variant Selected</label>
-                  <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium">
-                    {selectedSizeObj?.size} - ₹{selectedSizeObj?.price}
+                  <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium flex items-center justify-between">
+                    <span>{selectedSizeObj?.size} - ₹{effectivePrice}</span>
+                    {isOutsideKerala && (
+                      <span className="text-[11px] font-semibold text-amber-700">Outside Kerala</span>
+                    )}
                   </div>
                 </div>
 
@@ -444,7 +451,7 @@ export default function ProductClient({ product, children }) {
                 </div>
 
                 <p className="text-[11px] text-gray-600 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 leading-relaxed">
-                  Free delivery is available across Kerala. Shipping charges will apply to orders placed from other states in India.
+                  Free delivery is available across Kerala (₹360). Orders outside Kerala are priced at ₹385 (shipping included).
                 </p>
 
                 <button
