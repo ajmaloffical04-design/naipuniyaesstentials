@@ -6,7 +6,9 @@ import { useCart } from "@/context/CartContext";
 export default function ProductClient({ product, children }) {
   const { addToCart } = useCart();
   const [selectedSizeObj, setSelectedSizeObj] = useState(
-    product.sizeOptions ? product.sizeOptions[0] : null
+    product.sizeOptions
+      ? (product.sizeOptions.find((opt) => opt.available !== false) || product.sizeOptions[0])
+      : null
   );
   const [showModal, setShowModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -199,43 +201,66 @@ export default function ProductClient({ product, children }) {
           <h2 className="text-lg font-bold text-[#133261] mb-4">Choose Your Size</h2>
           <div className="grid grid-cols-3 gap-3">
             {product.sizeOptions.map((opt) => {
-              const isSelected = selectedSizeObj?.size === opt.size;
+              const isAvailable = opt.available !== false;
+              const isSelected = isAvailable && selectedSizeObj?.size === opt.size;
               return (
                 <div
                   key={opt.size}
-                  onClick={() => setSelectedSizeObj(opt)}
-                  className={`relative cursor-pointer rounded-xl border-2 transition-all duration-200 overflow-hidden flex flex-col items-center p-3 bg-white ${
-                    isSelected ? "border-[#0051ff] shadow-sm scale-[1.02]" : "border-[#eaeaea] hover:border-[#133261]/30 hover:bg-gray-50"
+                  onClick={() => {
+                    if (isAvailable) setSelectedSizeObj(opt);
+                  }}
+                  className={`relative rounded-xl border-2 transition-all duration-200 overflow-hidden flex flex-col items-center p-3 bg-white ${
+                    !isAvailable
+                      ? "border-[#eaeaea] opacity-80 cursor-default"
+                      : isSelected
+                      ? "border-[#0051ff] shadow-sm scale-[1.02] cursor-pointer"
+                      : "border-[#eaeaea] hover:border-[#133261]/30 hover:bg-gray-50 cursor-pointer"
                   }`}
                 >
-                  {/* Popular Badge */}
-                  {opt.popular && (
+                  {/* Popular / Display Only Badge */}
+                  {isAvailable && opt.popular && (
                     <div className="absolute top-0 left-0 bg-[#0051ff] text-white text-[8px] font-bold px-1.5 py-0.5 rounded-br-md uppercase tracking-wide">
                       Popular
                     </div>
                   )}
-                  {/* Checkmark Icon */}
-                  <div className={`absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
-                    isSelected ? "bg-[#0051ff] text-white" : "border-2 border-gray-200 bg-white"
-                  }`}>
-                    {isSelected && (
-                      <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                    )}
-                  </div>
+                  {!isAvailable && (
+                    <div className="absolute top-0 left-0 bg-gray-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-br-md uppercase tracking-wide">
+                      Coming Soon
+                    </div>
+                  )}
 
-                  <div className="relative w-12 h-20 my-2">
-                    <Image src={product.image} alt={product.name} fill className="object-contain" />
+                  {/* Checkmark Icon (only for available variants) */}
+                  {isAvailable && (
+                    <div className={`absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
+                      isSelected ? "bg-[#0051ff] text-white" : "border-2 border-gray-200 bg-white"
+                    }`}>
+                      {isSelected && (
+                        <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="relative w-16 h-24 my-2 rounded-lg overflow-hidden">
+                    <Image src={opt.image || product.image} alt={`${product.name} ${opt.size}`} fill className="object-cover" />
                   </div>
                   
                   <span className={`font-semibold text-xs mb-0.5 ${isSelected ? "text-[#0051ff]" : "text-[#133261]"}`}>
                     {opt.size}
                   </span>
-                  <span className="font-bold text-base text-[#133261] mb-0.5">
-                    ₹{opt.price}
-                  </span>
-                  <span className="text-[9px] text-gray-500 font-medium">
-                    {opt.perUnit}
-                  </span>
+                  {isAvailable ? (
+                    <>
+                      <span className="font-bold text-base text-[#133261] mb-0.5">
+                        ₹{opt.price}
+                      </span>
+                      <span className="text-[9px] text-gray-500 font-medium">
+                        {opt.perUnit}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-[10px] text-gray-500 font-semibold mt-1">
+                      Not for sale
+                    </span>
+                  )}
                 </div>
               );
             })}
