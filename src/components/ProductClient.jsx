@@ -217,15 +217,10 @@ export default function ProductClient({ product, children }) {
                       : "border-[#eaeaea] hover:border-[#133261]/30 hover:bg-gray-50 cursor-pointer"
                   }`}
                 >
-                  {/* Popular / Display Only Badge */}
+                  {/* Popular Badge */}
                   {isAvailable && opt.popular && (
                     <div className="absolute top-0 left-0 bg-[#0051ff] text-white text-[8px] font-bold px-1.5 py-0.5 rounded-br-md uppercase tracking-wide">
                       Popular
-                    </div>
-                  )}
-                  {!isAvailable && (
-                    <div className="absolute top-0 left-0 bg-gray-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-br-md uppercase tracking-wide">
-                      Coming Soon
                     </div>
                   )}
 
@@ -247,7 +242,7 @@ export default function ProductClient({ product, children }) {
                   <span className={`font-semibold text-xs mb-0.5 ${isSelected ? "text-[#0051ff]" : "text-[#133261]"}`}>
                     {opt.size}
                   </span>
-                  {isAvailable ? (
+                  {isAvailable && (
                     <>
                       <span className="font-bold text-base text-[#133261] mb-0.5">
                         ₹{opt.price}
@@ -256,10 +251,6 @@ export default function ProductClient({ product, children }) {
                         {opt.perUnit}
                       </span>
                     </>
-                  ) : (
-                    <span className="text-[10px] text-gray-500 font-semibold mt-1">
-                      Not for sale
-                    </span>
                   )}
                 </div>
               );
