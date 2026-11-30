@@ -20,8 +20,8 @@ const products = [
     ],
     sizeOptions: [
       { size: "1 Litre", price: 360, originalPrice: 385, perUnit: "₹0.36/ml", popular: true, available: true, image: "/products/coconutoil-new.jpg" },
-      { size: "500 ml", available: false, image: "/products/coconutoil-500ml.jpg" },
-      { size: "200 ml", available: false, image: "/products/coconutoil-200ml.jpg" }
+      { size: "500 ml", price: 195, perUnit: "₹0.39/ml", available: false, image: "/products/coconutoil-500ml.jpg" },
+      { size: "200 ml", price: 95, perUnit: "₹0.48/ml", available: false, image: "/products/coconutoil-200ml.jpg" }
     ],
     productDetails: [
       { label: "Ingredients", value: "100% Natural Coconut Oil" },
