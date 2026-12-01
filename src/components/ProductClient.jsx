@@ -242,18 +242,22 @@ export default function ProductClient({ product, children }) {
                   <span className={`font-semibold text-xs mb-0.5 ${isSelected ? "text-[#0051ff]" : "text-[#133261]"}`}>
                     {opt.size}
                   </span>
-                  {opt.price !== undefined && (
+                  {opt.price !== undefined ? (
                     <>
                       <span className="font-bold text-base text-[#133261] mb-0.5">
                         ₹{opt.price}
                       </span>
-                      {opt.perUnit && (
-                        <span className="text-[9px] text-gray-500 font-medium">
-                          {opt.perUnit}
+                      {opt.originalPrice && (
+                        <span className="text-[11px] text-red-600 font-semibold">
+                          MRP <span className="line-through">₹{opt.originalPrice}</span>
                         </span>
                       )}
                     </>
-                  )}
+                  ) : opt.originalPrice !== undefined ? (
+                    <span className="font-bold text-sm text-[#133261]">
+                      MRP ₹{opt.originalPrice}
+                    </span>
+                  ) : null}
                 </div>
               );
             })}
