@@ -493,7 +493,7 @@ export default function ProductClient({ product, children }) {
                 </div>
 
                 <p className="text-[11px] text-gray-600 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 leading-relaxed">
-                  Free delivery is available across Kerala (₹360). Orders outside Kerala are priced at ₹385 (shipping included).
+                  Free delivery is available across Kerala (₹310). Orders outside Kerala are priced at ₹385 (shipping included).
                 </p>
 
                 <button

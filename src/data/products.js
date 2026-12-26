@@ -4,8 +4,8 @@ const products = [
     slug: "coconut-oil",
     name: "First Crush Coconut Oil",
     category: "Cooking Oils",
-    priceRange: "₹360",
-    price: 360,
+    priceRange: "₹310",
+    price: 310,
     originalPrice: 385,
     image: "/products/coconutoil-new.jpg",
     rating: 4.8,
@@ -16,10 +16,10 @@ const products = [
       "Our coconut oil is cold pressed, chemical free, and made using traditional methods to retain maximum natural goodness.",
     benefits: ["100% Natural", "Cold Pressed", "Cruelty Free"],
     sizes: [
-      "1 Litre – ₹360"
+      "1 Litre – ₹310"
     ],
     sizeOptions: [
-      { size: "1 Litre", price: 360, originalPrice: 385, popular: true, available: true, image: "/products/coconutoil-new.jpg" },
+      { size: "1 Litre", price: 310, originalPrice: 385, popular: true, available: true, image: "/products/coconutoil-new.jpg" },
       { size: "500 ml", originalPrice: 195, available: false, image: "/products/coconutoil-500ml.jpg" },
       { size: "200 ml", originalPrice: 95, available: false, image: "/products/coconutoil-200ml.jpg" }
     ],
