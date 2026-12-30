@@ -11,7 +11,7 @@ export default function ProductClient({ product, children }) {
       : null
   );
   const [showModal, setShowModal] = useState(false);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(2);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -34,16 +34,42 @@ export default function ProductClient({ product, children }) {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const normalizedDistrict = formData.district.trim().toLowerCase();
   const normalizedState = formData.state.trim().toLowerCase();
-  const isOutsideKerala = Boolean(normalizedState) && normalizedState !== "kerala";
-  const unitPrice = isOutsideKerala ? 385 : (selectedSizeObj?.price ?? product.price);
-  const totalPrice = unitPrice * quantity;
+  const isPalakkad = normalizedDistrict === "palakkad" && (!normalizedState || normalizedState === "kerala");
+  const isKerala = normalizedState === "kerala";
+  const isOtherState = Boolean(normalizedState) && !isKerala;
+
+  const deliveryCharge = isPalakkad ? 0 : isOtherState ? 135 : isKerala ? 95 : 0;
+  const deliveryLabel = isPalakkad
+    ? "Local - Palakkad"
+    : isOtherState
+    ? "Other State"
+    : isKerala
+    ? "Within State - Kerala"
+    : "Pending Location";
+
+  const unitPrice = selectedSizeObj?.price ?? product.price;
+  const subtotal = unitPrice * quantity;
+  const totalPrice = subtotal + deliveryCharge;
 
   const handleWhatsAppOrder = (e) => {
     e.preventDefault();
-    const phoneLine = formData.phone.trim() ? `Phone: ${formData.phone.trim()}\n` : "";
-    const priceDetail = quantity > 1 ? `₹${totalPrice} (₹${unitPrice} x ${quantity})` : `₹${totalPrice}`;
-    const message = `Hello Naipunya,\n\nI want to order:\nCustomer Name: ${formData.name.trim()}\n${phoneLine}Product: ${product.name}\nVariant: ${selectedSizeObj?.size}\nQuantity: ${quantity}\nPrice: ${priceDetail}\nDistrict: ${formData.district.trim()}\nState: ${formData.state.trim()}`;
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = now.getFullYear();
+    const orderDate = `${dd}-${mm}-${yyyy}`;
+    const orderTime = now.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    const orderId = `NP${String(Date.now()).slice(-4)}`;
+    const phoneLine = formData.phone.trim() ? `📞 Phone: *${formData.phone.trim()}*\n` : "";
+    const deliveryText = deliveryCharge === 0 ? "Free" : `₹${deliveryCharge}`;
+
+    const message = `*Order Received...*\nHi *Naipunya*,\n\nNew order request for *Naipunya Essentials* 🥥✨\n\n🆔 Order ID: *${orderId}*\n👤 Customer: *${formData.name.trim()}*\n${phoneLine}🛍️ Product: *${product.name}* (${selectedSizeObj?.size})\n📦 Total Items: *${quantity}*\n💰 Items Total: *₹${subtotal}* (₹${unitPrice} × ${quantity})\n🚚 Delivery (${deliveryLabel}): *${deliveryText}*\n💳 Grand Total: *₹${totalPrice}*\n📍 Location: *${formData.district.trim()}, ${formData.state.trim()}*\n📅 Order Date: *${orderDate}*\n⏰ Order Time: *${orderTime}*\n\n🔔 Please confirm this order & keep us updated ✨\n\n_We look forward to serving you_ 💙`;
     const url = `https://wa.me/919074342300?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setShowModal(false);
@@ -269,7 +295,7 @@ export default function ProductClient({ product, children }) {
       <div className="bg-[#fcfdfd] border border-[#eef2f6] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-center sm:text-left">
           <h3 className="text-base font-bold text-[#133261] mb-1">Ready to order?</h3>
-          <p className="text-xs text-gray-600">Order securely via WhatsApp.</p>
+          <p className="text-xs text-gray-600">Order securely via WhatsApp • Min. order 2 bottles (1 Litre).</p>
         </div>
         <div className="w-full sm:w-auto flex flex-col items-center">
           <button
@@ -416,22 +442,19 @@ export default function ProductClient({ product, children }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-[#102a45] mb-1">Variant Selected</label>
-                    <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium flex items-center justify-between">
-                      <span>{selectedSizeObj?.size} - ₹{totalPrice}</span>
-                      {isOutsideKerala && (
-                        <span className="text-[11px] font-semibold text-amber-700">Outside Kerala</span>
-                      )}
+                    <div className="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium">
+                      {selectedSizeObj?.size} - ₹{unitPrice} × {quantity} = ₹{subtotal}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#102a45] mb-1">Quantity *</label>
+                    <label className="block text-xs font-semibold text-[#102a45] mb-1">Quantity (Min. 2) *</label>
                     <select
                       name="quantity"
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
                       className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-[#16a34a] transition-shadow"
                     >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                      {[2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                         <option key={num} value={num}>
                           {num}
                         </option>
@@ -492,9 +515,31 @@ export default function ProductClient({ product, children }) {
                   </div>
                 </div>
 
-                <p className="text-[11px] text-gray-600 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2 leading-relaxed">
-                  Free delivery is available across Kerala (₹350). Orders outside Kerala are priced at ₹385 (shipping included).
-                </p>
+                <div className="text-[11px] text-gray-700 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2.5 space-y-1 leading-relaxed">
+                  <div className="flex justify-between font-medium">
+                    <span>Items ({quantity} × ₹{unitPrice}):</span>
+                    <span>₹{subtotal}</span>
+                  </div>
+                  <div className="flex justify-between font-medium">
+                    <span>Delivery ({deliveryLabel}):</span>
+                    <span>
+                      {isPalakkad ? (
+                        <span className="text-green-700 font-semibold">Free</span>
+                      ) : isKerala || isOtherState ? (
+                        `₹${deliveryCharge}`
+                      ) : (
+                        "Enter District & State"
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex justify-between font-bold text-[#102a45] pt-1 border-t border-blue-100">
+                    <span>Total Payable:</span>
+                    <span>₹{totalPrice}</span>
+                  </div>
+                  <p className="text-[10px] text-gray-500 pt-1">
+                    Min. order: 2 bottles (1L) • Local (Palakkad): Free • Within Kerala: ₹95 • Other States: ₹135
+                  </p>
+                </div>
 
                 <button
                   type="submit"
