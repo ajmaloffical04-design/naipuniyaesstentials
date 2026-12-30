@@ -40,7 +40,9 @@ export default function ProductClient({ product, children }) {
   const isKerala = normalizedState === "kerala";
   const isOtherState = Boolean(normalizedState) && !isKerala;
 
-  const deliveryCharge = isPalakkad ? 0 : isOtherState ? 135 : isKerala ? 95 : 0;
+  const keralaRate = quantity >= 4 ? 145 : 95;
+  const otherStateRate = quantity >= 4 ? 210 : 135;
+  const deliveryCharge = isPalakkad ? 0 : isOtherState ? otherStateRate : isKerala ? keralaRate : 0;
   const deliveryLabel = isPalakkad
     ? "Local - Palakkad"
     : isOtherState
@@ -540,7 +542,7 @@ export default function ProductClient({ product, children }) {
                     <span>₹{totalPrice}</span>
                   </div>
                   <p className="text-[10px] text-gray-500 pt-1">
-                    Min. order: 2 bottles (1L) • Local (Palakkad): Free • Within Kerala: ₹95 • Other States: ₹135
+                    Min. order: 2 bottles (1L) • Local (Palakkad): Free • Within Kerala: ₹{keralaRate} • Other States: ₹{otherStateRate}
                   </p>
                 </div>
 
