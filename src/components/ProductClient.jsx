@@ -59,7 +59,7 @@ export default function ProductClient({ product, children }) {
     const phoneLine = formData.phone.trim() ? `*Phone:* ${formData.phone.trim()}\n` : "";
     const deliveryText = deliveryCharge === 0 ? "Free" : `₹${deliveryCharge}`;
 
-    const message = `*New Order Request - Naipunya Essentials*\n\nHello *Naipunya*,\n\nI would like to place the following order:\n\n*Order ID:* ${orderId}\n*Customer Name:* ${formData.name.trim()}\n${phoneLine}*Product:* ${product.name} (${selectedSizeObj?.size})\n*Quantity:* ${quantity}\n*Items Total:* ₹${subtotal} (₹${unitPrice} × ${quantity})\n*Delivery (${deliveryLabel}):* ${deliveryText}\n*Grand Total:* ₹${totalPrice}\n*Location:* ${formData.district.trim()}, ${formData.state.trim()}\n\nPlease confirm this order and share payment/delivery details.\n\n_Thank you._`;
+    const message = `*New Order Request - Naipunya Essentials*\n\nHello *Naipunya*,\n\nI would like to place the following order:\n\n*Order ID:* ${orderId}\n*Customer Name:* ${formData.name.trim()}\n${phoneLine}*Product:* ${product.name} (${selectedSizeObj?.size})\n*Quantity:* ${quantity}\n*Items Total:* ₹${subtotal} (₹${unitPrice} × ${quantity})\n*Delivery (${deliveryLabel}):* ${deliveryText}\n*Grand Total:* ₹${totalPrice}\n*Delivery Address:* ${formData.address.trim()}\n*Location:* ${formData.district.trim()}, ${formData.state.trim()}\n\nPlease confirm this order and share payment/delivery details.\n\n_Thank you._`;
     const url = `https://wa.me/919074342300?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setShowModal(false);
@@ -503,6 +503,19 @@ export default function ProductClient({ product, children }) {
                       required
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#102a45] mb-1">Delivery Address *</label>
+                  <textarea 
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    rows="2"
+                    placeholder="House name/no, street, landmark, pincode"
+                    className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-[#102a45] text-xs focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-[#16a34a] transition-shadow"
+                    required
+                  ></textarea>
                 </div>
 
                 <div className="text-[11px] text-gray-700 bg-blue-50/70 border border-blue-100 rounded-lg px-3 py-2.5 space-y-1 leading-relaxed">
