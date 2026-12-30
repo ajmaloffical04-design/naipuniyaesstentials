@@ -55,21 +55,11 @@ export default function ProductClient({ product, children }) {
 
   const handleWhatsAppOrder = (e) => {
     e.preventDefault();
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, "0");
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const yyyy = now.getFullYear();
-    const orderDate = `${dd}-${mm}-${yyyy}`;
-    const orderTime = now.toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    });
     const orderId = `NP${String(Date.now()).slice(-4)}`;
-    const phoneLine = formData.phone.trim() ? `📞 Phone: *${formData.phone.trim()}*\n` : "";
+    const phoneLine = formData.phone.trim() ? `*Phone:* ${formData.phone.trim()}\n` : "";
     const deliveryText = deliveryCharge === 0 ? "Free" : `₹${deliveryCharge}`;
 
-    const message = `*Order Received...*\nHi *Naipunya*,\n\nNew order request for *Naipunya Essentials* 🥥✨\n\n🆔 Order ID: *${orderId}*\n👤 Customer: *${formData.name.trim()}*\n${phoneLine}🛍️ Product: *${product.name}* (${selectedSizeObj?.size})\n📦 Total Items: *${quantity}*\n💰 Items Total: *₹${subtotal}* (₹${unitPrice} × ${quantity})\n🚚 Delivery (${deliveryLabel}): *${deliveryText}*\n💳 Grand Total: *₹${totalPrice}*\n📍 Location: *${formData.district.trim()}, ${formData.state.trim()}*\n📅 Order Date: *${orderDate}*\n⏰ Order Time: *${orderTime}*\n\n🔔 Please confirm this order & keep us updated ✨\n\n_We look forward to serving you_ 💙`;
+    const message = `*New Order Request - Naipunya Essentials*\n\nHello *Naipunya*,\n\nI would like to place the following order:\n\n*Order ID:* ${orderId}\n*Customer Name:* ${formData.name.trim()}\n${phoneLine}*Product:* ${product.name} (${selectedSizeObj?.size})\n*Quantity:* ${quantity}\n*Items Total:* ₹${subtotal} (₹${unitPrice} × ${quantity})\n*Delivery (${deliveryLabel}):* ${deliveryText}\n*Grand Total:* ₹${totalPrice}\n*Location:* ${formData.district.trim()}, ${formData.state.trim()}\n\nPlease confirm this order and share payment/delivery details.\n\n_Thank you._`;
     const url = `https://wa.me/919074342300?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setShowModal(false);
