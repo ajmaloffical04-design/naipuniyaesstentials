@@ -5,7 +5,7 @@ import ProductClient from "@/components/ProductClient";
 import { notFound } from "next/navigation";
 
 export const metadata = {
-  title: "First Crush Coconut Oil – Naipunya",
+  title: "Naipunya Coconut Oil",
   description: "100% pure, cold-pressed coconut oil for cooking, skin care, and hair care.",
 };
 

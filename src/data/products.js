@@ -2,7 +2,7 @@ const products = [
   {
     id: 1,
     slug: "coconut-oil",
-    name: "First Crush Coconut Oil",
+    name: "Naipunya Coconut Oil",
     category: "Cooking Oils",
     priceRange: "₹350",
     price: 350,
