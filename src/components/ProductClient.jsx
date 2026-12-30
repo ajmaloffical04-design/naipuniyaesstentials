@@ -40,8 +40,13 @@ export default function ProductClient({ product, children }) {
   const isKerala = normalizedState === "kerala";
   const isOtherState = Boolean(normalizedState) && !isKerala;
 
-  const keralaRate = quantity >= 4 ? 145 : 95;
-  const otherStateRate = quantity >= 4 ? 210 : 135;
+  const shippingRatesByQty = {
+    2: { kerala: 95, other: 135 },
+    4: { kerala: 145, other: 210 },
+    6: { kerala: 185, other: 275 },
+  };
+  const { kerala: keralaRate, other: otherStateRate } =
+    shippingRatesByQty[quantity] || shippingRatesByQty[6];
   const deliveryCharge = isPalakkad ? 0 : isOtherState ? otherStateRate : isKerala ? keralaRate : 0;
   const deliveryLabel = isPalakkad
     ? "Local - Palakkad"
@@ -446,7 +451,7 @@ export default function ProductClient({ product, children }) {
                       onChange={(e) => setQuantity(Number(e.target.value))}
                       className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-[#102a45] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#16a34a] focus:border-[#16a34a] transition-shadow"
                     >
-                      {[2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                      {[2, 4, 6].map((num) => (
                         <option key={num} value={num}>
                           {num}
                         </option>
